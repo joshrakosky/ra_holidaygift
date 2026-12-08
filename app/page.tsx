@@ -34,7 +34,7 @@ export default function LandingPage() {
           <div className="mb-3 flex justify-center">
             <RALogo className="max-w-[100px]" />
           </div>
-          <h2 className="text-2xl font-semibold text-gray-700 mb-2">Holiday Appreciation Gifts</h2>
+          <h2 className="text-2xl font-semibold text-gray-700 mb-2">Operations Holiday Appreciation Gifts</h2>
           <p className="text-gray-600">Select 1 product of your choice</p>
         </div>
 

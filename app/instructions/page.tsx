@@ -24,7 +24,7 @@ export default function InstructionsPage() {
 
       <div className="relative z-10 w-full max-w-2xl rounded-lg bg-white p-5 shadow-lg sm:p-8 md:p-10">
         <h1 className="mb-4 text-2xl font-bold text-gray-900">
-          Welcome to the Republic Airways Holiday Appreciation Gift Portal!
+          Welcome to the Republic Airways Operations Holiday Appreciation Gift Portal!
         </h1>
 
         {/* Holiday program rules: one gift, color choice, one ship-to. */}
