@@ -1,12 +1,13 @@
 /**
- * Reads RA-HOLIDAY.GIFT-PRODUCTS.xlsx and writes
+ * Reads RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx and writes
  * migrations/02-ra-holidaygift-seed-products.sql
  *
- * Holiday sheet layout (after sheet_to_json drops empty column A):
- *   0 Item Name | 1 Item# | 2 Item Color | 3 Description | 4 Spec Sheet Link
+ * v2 sheet layout (after sheet_to_json drops empty column A):
+ *   0 Item Name | 1 Item# | 2 Item Color | 3 Spec Sheet Link
  *
  * Bags have no size columns — every color gets OS: available.
  * Spec sheet "-" or blank → NULL (Patagonia).
+ * Descriptions were removed in v2 → always NULL.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,7 +23,7 @@ const root = path.join(__dirname, '..')
 const DEFAULT_XLSX = path.join(
   process.env.USERPROFILE || process.env.HOME || '',
   'Downloads',
-  'RA-HOLIDAY.GIFT-PRODUCTS.xlsx'
+  'RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx'
 )
 const xlsxPath = process.argv[2] || DEFAULT_XLSX
 const outPath = path.join(root, 'migrations', '02-ra-holidaygift-seed-products.sql')
@@ -30,8 +31,7 @@ const outPath = path.join(root, 'migrations', '02-ra-holidaygift-seed-products.s
 const COL_NAME = 0
 const COL_ITEM = 1
 const COL_COLOR = 2
-const COL_DESC = 3
-const COL_SPEC = 4
+const COL_SPEC = 3
 
 /** Mirror lib/catalog-images.ts token rules for seed image_url paths. */
 const COLOR_TOKEN = {
@@ -87,12 +87,11 @@ const workbook = XLSX.readFile(xlsxPath)
 const sheet = workbook.Sheets[workbook.SheetNames[0]]
 const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null })
 
-/** @type {Map<string, { name: string, itemNumber: string, description: string, colors: object[], sortOrder: number, sizeChartUrl: string|null }>} */
+/** @type {Map<string, { name: string, itemNumber: string, colors: object[], sortOrder: number, sizeChartUrl: string|null }>} */
 const products = new Map()
 let current = null
 let sortOrder = 0
 
-// Row 0 empty / row 1 headers; product data starts around index 3 in the sheet.
 for (let i = 0; i < rows.length; i++) {
   const row = rows[i]
   if (!row) continue
@@ -106,7 +105,6 @@ for (let i = 0; i < rows.length; i++) {
     current = {
       name,
       itemNumber,
-      description: row[COL_DESC] != null ? String(row[COL_DESC]).trim() : '',
       colors: [],
       sortOrder,
       sizeChartUrl: parseSpec(row[COL_SPEC]),
@@ -125,8 +123,8 @@ for (let i = 0; i < rows.length; i++) {
 }
 
 const blocks = []
-blocks.push('-- Auto-generated from RA-HOLIDAY.GIFT-PRODUCTS.xlsx')
-blocks.push('-- Bags: every color is OS available. Spec "-" → NULL.')
+blocks.push('-- Auto-generated from RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx')
+blocks.push('-- Bags: every color is OS available. Spec "-" → NULL. Descriptions NULL (v2).')
 blocks.push('TRUNCATE ra_holidaygift_products CASCADE;')
 blocks.push('')
 
@@ -140,7 +138,7 @@ for (const product of products.values()) {
   blocks.push(`  name, description, sku, item_number, image_url, available_sizes, colors, size_chart_url, sort_order, active`)
   blocks.push(`) VALUES (`)
   blocks.push(`  ${sqlString(product.name)},`)
-  blocks.push(`  ${sqlString(product.description)},`)
+  blocks.push(`  NULL,`)
   blocks.push(`  ${sqlString(product.itemNumber)},`)
   blocks.push(`  ${sqlString(product.itemNumber)},`)
   blocks.push(`  ${sqlString(firstImage)},`)

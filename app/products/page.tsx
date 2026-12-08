@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import CatalogImage from '@/components/CatalogImage'
 import ExportOrdersButton from '@/components/ExportOrdersButton'
 import HelpIcon from '@/components/HelpIcon'
@@ -31,7 +31,6 @@ export default function ProductsPage() {
   const [activeId, setActiveId] = useState<string | null>(null)
   const [selections, setSelections] = useState<Record<string, CardSelection>>({})
   const [error, setError] = useState('')
-  const [search, setSearch] = useState('')
 
   useEffect(() => {
     if (!getUserEmail()) {
@@ -127,16 +126,6 @@ export default function ProductsPage() {
     router.push('/shipping')
   }
 
-  const visibleProducts = useMemo(() => {
-    const query = search.trim().toLowerCase()
-    return products.filter((product) => {
-      if (!query) return true
-      const colorNames = (product.colors ?? []).map((color) => color.name).join(' ')
-      const haystack = `${product.name} ${product.sku} ${product.item_number} ${colorNames}`.toLowerCase()
-      return haystack.includes(query)
-    })
-  }, [products, search])
-
   const canContinue = (() => {
     if (!activeProduct) return false
     const current = selections[activeProduct.id]
@@ -157,11 +146,10 @@ export default function ProductsPage() {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-10">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Choose Your Product</h1>
-          <p className="text-white/80">Select 1 backpack — color only, no size</p>
+          <p className="text-white/80">Select 1 product</p>
         </div>
 
-        {/* Back on the left, search centered (no Men/Women filter — catalog is bags only). */}
-        <div className="mb-6 grid grid-cols-1 items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+        <div className="mb-6">
           <button
             type="button"
             onClick={() => router.push('/instructions')}
@@ -170,15 +158,6 @@ export default function ProductsPage() {
           >
             ← Back
           </button>
-          <input
-            id="product-search"
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products"
-            className="w-full sm:w-72 justify-self-center px-4 py-2 rounded-md bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#c8102e]"
-          />
-          <div className="hidden sm:block" aria-hidden />
         </div>
 
         {loading && <p className="text-center text-white/80">Loading products...</p>}
@@ -200,7 +179,7 @@ export default function ProductsPage() {
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {visibleProducts.map((product) => (
+          {products.map((product) => (
             <button
               key={product.id}
               type="button"
