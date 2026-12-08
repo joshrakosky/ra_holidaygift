@@ -1,7 +1,7 @@
--- Seed from RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx
+-- Seed from RA-HOLIDAY.GIFT-PRODUCTSv3.xlsx
 -- All colors in-stock; bags store OS under the hood (no size UI).
--- v2 dropped the Description column — descriptions are NULL.
--- Patagonia has no spec sheet (size_chart_url NULL).
+-- v3: Patagonia renamed 22L → 24L; all four Spec Sheet links from Column E.
+-- Descriptions remain NULL (dropped in v2).
 
 TRUNCATE ra_holidaygift_products CASCADE;
 
@@ -19,7 +19,7 @@ INSERT INTO ra_holidaygift_products (
     {"name":"TNF Black","image_url":"/images/RA_NF0A3KX7_TNF.BLACK.jpg","sizes":{"OS":"available"}},
     {"name":"TNF Black Heather","image_url":"/images/RA_NF0A3KX7_TNF.BLACK.HEATHER.jpg","sizes":{"OS":"available"}}
   ]'::JSONB,
-  'https://www.sanmar.com/p/9166_CsmcBlAsG/specSheetMeasurements',
+  'https://catalog.companycasuals.com/p/9166_CsmcBlAsG',
   1,
   TRUE
 );
@@ -37,7 +37,7 @@ INSERT INTO ra_holidaygift_products (
     {"name":"Blacktop","image_url":"/images/RA_91023_BLACKTOP.jpg","sizes":{"OS":"available"}},
     {"name":"Storm Grey","image_url":"/images/RA_91023_STORM.GREY.jpg","sizes":{"OS":"available"}}
   ]'::JSONB,
-  'https://www.sanmar.com/p/46796_Blacktop/specSheetMeasurements',
+  'https://catalog.companycasuals.com/p/46796_Blacktop',
   2,
   TRUE
 );
@@ -58,7 +58,7 @@ INSERT INTO ra_holidaygift_products (
     {"name":"Red-Silver","image_url":"/images/RA_6013319_RED-SILVER.jpg","sizes":{"OS":"available"}},
     {"name":"Royal-Silver","image_url":"/images/RA_6013319_ROYAL-SILVER.jpg","sizes":{"OS":"available"}}
   ]'::JSONB,
-  'https://www.ssactivewear.com/ShopNow/ItemSpecSheet.aspx?ID=16671&ColorID=138044&LanguageCode=en',
+  'https://www.underarmour.com/en-us/p/ua_no_weigh_playmaker_backpack/6013319.html?srsltid=AY6E9626obPWHewskmtj6adMuIBXrWNzzyeu4OR6baKkTOV74pGT8m1e&dwvar_6013319_color=001',
   3,
   TRUE
 );
@@ -66,7 +66,7 @@ INSERT INTO ra_holidaygift_products (
 INSERT INTO ra_holidaygift_products (
   name, description, sku, item_number, image_url, available_sizes, colors, size_chart_url, sort_order, active
 ) VALUES (
-  'Patagonia 22L Fieldsmith Linked Pack',
+  'Patagonia 24L Fieldsmith Linked Pack',
   NULL,
   '48553',
   '48553',
@@ -76,7 +76,7 @@ INSERT INTO ra_holidaygift_products (
     {"name":"Black","image_url":"/images/RA_48553_BLACK.jpg","sizes":{"OS":"available"}},
     {"name":"Smolder Blue","image_url":"/images/RA_48553_SMOLDER.BLUE.jpg","sizes":{"OS":"available"}}
   ]'::JSONB,
-  NULL,
+  'https://www.patagonia.com/product/fieldsmith-linked-backpack-24-liters/48553.html',
   4,
   TRUE
 );

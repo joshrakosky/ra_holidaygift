@@ -1,13 +1,13 @@
 /**
- * Reads RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx and writes
+ * Reads RA-HOLIDAY.GIFT-PRODUCTSv3.xlsx and writes
  * migrations/02-ra-holidaygift-seed-products.sql
  *
- * v2 sheet layout (after sheet_to_json drops empty column A):
- *   0 Item Name | 1 Item# | 2 Item Color | 3 Spec Sheet Link
+ * v3 sheet layout (after sheet_to_json drops empty column A):
+ *   0 Item Name | 1 Item# | 2 Item Color | 3 Spec Sheet Link (Excel Column E)
  *
  * Bags have no size columns — every color gets OS: available.
- * Spec sheet "-" or blank → NULL (Patagonia).
- * Descriptions were removed in v2 → always NULL.
+ * Spec sheet "-" or blank → NULL.
+ * Descriptions remain NULL (dropped in v2).
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -23,7 +23,7 @@ const root = path.join(__dirname, '..')
 const DEFAULT_XLSX = path.join(
   process.env.USERPROFILE || process.env.HOME || '',
   'Downloads',
-  'RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx'
+  'RA-HOLIDAY.GIFT-PRODUCTSv3.xlsx'
 )
 const xlsxPath = process.argv[2] || DEFAULT_XLSX
 const outPath = path.join(root, 'migrations', '02-ra-holidaygift-seed-products.sql')
@@ -123,8 +123,8 @@ for (let i = 0; i < rows.length; i++) {
 }
 
 const blocks = []
-blocks.push('-- Auto-generated from RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx')
-blocks.push('-- Bags: every color is OS available. Spec "-" → NULL. Descriptions NULL (v2).')
+blocks.push('-- Auto-generated from RA-HOLIDAY.GIFT-PRODUCTSv3.xlsx')
+blocks.push('-- Bags: every color is OS available. Spec from Column E. Descriptions NULL.')
 blocks.push('TRUNCATE ra_holidaygift_products CASCADE;')
 blocks.push('')
 

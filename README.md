@@ -29,7 +29,7 @@ Regenerate seed from the spreadsheet (optional):
 
 ```bash
 npm run generate-seed
-# or: node scripts/generate-catalog-seed.mjs "C:\path\to\RA-HOLIDAY.GIFT-PRODUCTSv2.xlsx"
+# or: node scripts/generate-catalog-seed.mjs "C:\path\to\RA-HOLIDAY.GIFT-PRODUCTSv3.xlsx"
 ```
 
 ```bash
@@ -57,5 +57,5 @@ Locked RepHQ destination in `lib/shipping-locations.ts`:
 
 - All listed colors are in stock
 - No size options in the UI
-- Spec sheets for TNF / OGIO / UA; Patagonia has none
-- Product descriptions omitted in PRODUCTSv2 (modal shows name + color + spec only)
+- Spec sheets for all four products (Column E in PRODUCTSv3)
+- Product descriptions omitted (modal shows name + color + spec only)
