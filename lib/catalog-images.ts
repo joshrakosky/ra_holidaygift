@@ -14,8 +14,6 @@ const COLOR_TOKEN: Record<string, string> = {
   // Filename typo in ZIP: CASTLEOCK (missing R).
   'Castlerock-Black-White': 'CASTLEOCK-BLACK-WHITE',
   'Midnight Navy-Silver': 'MIDNIGHT.NAVY-SILVER',
-  'Red-Silver': 'RED-SILVER',
-  'Royal-Silver': 'ROYAL-SILVER',
   Black: 'BLACK',
   'Smolder Blue': 'SMOLDER.BLUE',
 }

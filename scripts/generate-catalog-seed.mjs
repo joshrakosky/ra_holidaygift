@@ -43,8 +43,6 @@ const COLOR_TOKEN = {
   'Black-Silver': 'BLACK-SILVER',
   'Castlerock-Black-White': 'CASTLEOCK-BLACK-WHITE',
   'Midnight Navy-Silver': 'MIDNIGHT.NAVY-SILVER',
-  'Red-Silver': 'RED-SILVER',
-  'Royal-Silver': 'ROYAL-SILVER',
   Black: 'BLACK',
   'Smolder Blue': 'SMOLDER.BLUE',
 }

@@ -51,12 +51,11 @@ INSERT INTO ra_holidaygift_products (
   '6013319',
   '/images/RA_6013319_BLACK-SILVER.jpg',
   ARRAY['OS'],
+  -- Red-Silver and Royal-Silver removed per program request.
   '[
     {"name":"Black-Silver","image_url":"/images/RA_6013319_BLACK-SILVER.jpg","sizes":{"OS":"available"}},
     {"name":"Castlerock-Black-White","image_url":"/images/RA_6013319_CASTLEOCK-BLACK-WHITE.jpg","sizes":{"OS":"available"}},
-    {"name":"Midnight Navy-Silver","image_url":"/images/RA_6013319_MIDNIGHT.NAVY-SILVER.jpg","sizes":{"OS":"available"}},
-    {"name":"Red-Silver","image_url":"/images/RA_6013319_RED-SILVER.jpg","sizes":{"OS":"available"}},
-    {"name":"Royal-Silver","image_url":"/images/RA_6013319_ROYAL-SILVER.jpg","sizes":{"OS":"available"}}
+    {"name":"Midnight Navy-Silver","image_url":"/images/RA_6013319_MIDNIGHT.NAVY-SILVER.jpg","sizes":{"OS":"available"}}
   ]'::JSONB,
   'https://www.underarmour.com/en-us/p/ua_no_weigh_playmaker_backpack/6013319.html?srsltid=AY6E9626obPWHewskmtj6adMuIBXrWNzzyeu4OR6baKkTOV74pGT8m1e&dwvar_6013319_color=001',
   3,
